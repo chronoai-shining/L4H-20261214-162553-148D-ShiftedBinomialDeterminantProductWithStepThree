@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "x=0 时包括全部 n≥1。n=1 时 x 可为 0 或 1。任意 x≥1 可以取 n=x。",
+      "clause": "parameter-domain",
+      "conclusion": "Lean 精确实现冻结 README 的域。若按原句把 n=0 读入非负尺寸，则唯一新增的数对是 (0,0)，原式左端空行列式为 1，右端为 2。这一差异说明正尺寸解释对命题有实质影响。",
+      "definitions": "ℕ 使位移 x 包含零并排除负数。正尺寸由 1≤n 明定，x≤n 保留原文共享量词中的尺寸下界。",
+      "dependencies": "自然数、序关系以及矩阵尺寸 Fin n。",
+      "hypotheses": "原文共享句明确 x 为非负整数以及 n≥x。冻结 README 第 55 行解释正尺寸。定理 12 使用 n≥1 的尺寸口径，且同一猜想第三式的 1/n 在 n=0 无定义。",
+      "nonvacuity": "(0,1)、(1,1) 及每个 (x,x)（x≥1）都满足量词前提。",
+      "quantifiers": "依次全称量化 x,n∈ℕ。对每个 n≥1 且 x≤n 的数对要求同一个等式。两项约束等价于 n≥max(1,x)。",
+      "scope_and_credit": "冻结 README 第 5 行和 Target 第 26 行逐字命中。原文的共同量词来自作者的猜想 13。正尺寸的说明见 README 第 55 行。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时空分子与 0! 都等于 1。k<0 时为 0。a≥0 且 k>a 时，分子含零因子。",
+      "clause": "generalized-binomial",
+      "conclusion": "定义实现式 (1.2) 的两条分支。特别地，负上参数可给出非零二项式项。",
+      "definitions": "k<0 时取零。k≥0 时 k.toNat 保留其整数值，Ring.choose (a : ℚ) 对应 a(a−1)⋯(a−k+1)/k!。",
+      "dependencies": "整数与有理数的嵌入、Int.toNat、Mathlib Ring.choose。",
+      "hypotheses": "降阶乘在 ℚ 中计算，k! 为正。a 由 ℤ 嵌入 ℚ，保留符号和每个差。原文允许负上参数。",
+      "nonvacuity": "在 (x,n)=(2,2) 的第零行第一列，第二个二项式为 binom(−3,3)=−10，负上参数实际出现。",
+      "quantifiers": "局部定义对任意整数 a,k 给出有理值。实际矩阵仅调用 k=3j≥0，两个上参数均可能为负数。",
+      "scope_and_credit": "冻结 README 第 23 至 31 行和 Target 第 4 至 5 行逐字命中。原文的定义及其与 Di Francesco 约定的差异见式 (1.2) 和第 1 页脚注。 https://arxiv.org/pdf/2401.08481v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首列 j=0 时两个二项式的下参数都是零，该列为 3^(i+x)+1。x=0 时四个位移全为零。",
+      "clause": "matrix-specialization",
+      "conclusion": "矩阵维数、行列次序、步长三、幂的底数和两项间的加号均与原式特化一致。Matrix.det 作用于同一个 Fin n 方阵。",
+      "definitions": "把 (α,β,γ,δ)=(0,x,−x,−3x) 代入定义，得到 3^(i+x)·binom(i+3j−x,3j)+binom(−i+3j−3x,3j)。columnShift 是整数 3j，row 是整数 i，shift 是整数 x。",
+      "dependencies": "Fin.val、Matrix、Matrix.det、有理数幂以及局部 binomial。",
+      "hypotheses": "i+x≥0，所以自然数幂与该特化中原文的整数幂一致。上参数在整数中相减，第二项的 −i 和 −3x 保留符号。",
+      "nonvacuity": "n=2 时两列的下参数分别为 0 和 3，第二列的两项各使用对应的整数上参数。",
+      "quantifiers": "矩阵由 x,n 决定。i,j 分别遍历 Fin n，对应 0≤i,j≤n−1。原文通用定义的四个位移在本条等式中取固定于 x 的值。",
+      "scope_and_credit": "冻结 README 第 13 至 21 行和 Target 第 6 至 12 行逐字命中。原文通用 E 定义见第 20 页，四元组见第 22 页 (7.19)。 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时 Finset.range 0 为空，乘积为 1。这正是尺寸因子 i=1 的情形。",
+      "clause": "rising-factorial",
+      "conclusion": "迭代 Γ(z+1)=zΓ(z) 给出 Γ(a+k)=Γ(a)(a)_k。因各因子和 Γ(a) 均为正，Gamma 商等于升阶乘的倒数。",
+      "definitions": "Finset.range k 的成员为 0 到 k−1，乘上各有理因子 a+h，恰为 (a)_k。h 由自然数嵌入有理数。",
+      "dependencies": "Finset.prod、Finset.range、有理数运算及 Gamma 递推。",
+      "hypotheses": "尺寸乘积的索引 i≥1，故其 a>0 且 k≥0。原文两个 Gamma 自变量为 a 与 a+k，均为正。",
+      "nonvacuity": "i=2 时 a=1、k=1，升阶乘为 1。i=3 时取 a=4/3、k=2，乘积为 (4/3)(7/3)=28/9。",
+      "quantifiers": "rising 对所有有理数 a 和自然数 k 定义。尺寸乘积第 i 项具体取 a=(i+1)/3、k=i−1。",
+      "scope_and_credit": "冻结 README 第 47 行和 Target 第 13 至 14 行逐字命中。升阶乘是对作者 (7.19) 的 Gamma 商所作的精确改写。 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时整数差为 −1，3 不整除 −1，故 μ₁(0)=1。x=1 时整数差为 0，μ₁(1)=2。",
+      "clause": "residue-factor",
+      "conclusion": "若 x % 3 = 1，Lean 取有理数 2，否则取 1。三个余类均与原定义相同。",
+      "definitions": "μ₁(x) 在整数 3 整除 x−1 时取 2，其余取 1。把 x 写为 3q+r、0≤r<3 后，3∣(x−1) 当且仅当 r=1。",
+      "dependencies": "自然数的欧几里得除法、整数整除与 ℚ 中的常数 1 和 2。",
+      "hypotheses": "原文整除判断中的 x−1 允许是负整数。Lean 用自然数的余数比较实现同一条件。",
+      "nonvacuity": "x=0、1、2 给出三个余类，分别取 1、2、1。x=4 与 x=1 同余，取值同为 2。",
+      "quantifiers": "对所有 x∈ℕ 使用原文 μ_m 在 m=1 的取值。",
+      "scope_and_credit": "冻结 README 第 40 至 44 行和 Target 第 15 至 16 行逐字命中。原文先定义 μ_m，再在 (7.19) 取 m=1。 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 或 1 时为空乘积，值为 1。x=2 时仅有 i=2 的一项。",
+      "clause": "shift-product",
+      "conclusion": "Finset.Icc 2 x 的闭区间乘积逐项等于作者的 Ξ(x)。乘积中没有未定义的商。",
+      "definitions": "Γ(i)、Γ(4i−3)、Γ(4i−2) 分别变为 (i−1)!、(4i−4)!、(4i−3)!。分母中 Γ(3i−2)^2Γ(3i−1) 变为 ((3i−3)!)²(3i−2)!，系数 3/2 保留。",
+      "dependencies": "Finset.Icc、Finset.prod、Nat.factorial、自然数到有理数的嵌入以及 Γ(k)=(k−1)!。",
+      "hypotheses": "i≥2 时 Gamma 自变量均为正整数，每个阶乘指标均为非负整数，Lean 的自然数减法与普通减法一致。分母为正。",
+      "nonvacuity": "x=2 时该项为 3·1!·4!·5!/(2·(3!)²·4!)=5，对应定理 12 中 x=2 的比例。",
+      "quantifiers": "对任意 x∈ℕ，乘积遍历全部且仅有满足 2≤i≤x 的自然数 i。",
+      "scope_and_credit": "冻结 README 第 36 至 38 行和 Target 第 17 至 21 行逐字命中。Ξ 的原始 Gamma 表述见猜想 13 开头。 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=1 时幂为 2^0，两个阶乘为 0!，升阶乘为空，因此首项为 1。n=1 时整个乘积为 1。",
+      "clause": "dimension-product",
+      "conclusion": "Finset.Icc 1 n 保留所有 n 个因子。分子中的二次幂底数 2、阶乘参数及分母中的升阶乘长度全部与 (7.19) 一致。",
+      "definitions": "原式的 i 项含 2^(i−1)Γ(4i−3)Γ((i+1)/3) 除以 Γ(3i−2)Γ((4i−2)/3)。整数 Gamma 改写为 (4i−4)! 和 (3i−3)!，两个分数自变量相差 i−1，故剩余 Gamma 商为 1/(((i+1)/3)_{i−1})。",
+      "dependencies": "Finset.Icc、Finset.prod、Nat.factorial、局部 rising 和有理数除法。",
+      "hypotheses": "i≥1 保证 i−1、4i−4 和 3i−3 都非负，并使 ((i+1)/3)_{i−1}>0。有理数类型将 (i+1)/3 解释为精确分数。",
+      "nonvacuity": "i=2 的因子为 2·4!/(3!·1)=8，所以 n=2 的尺寸乘积为 8。",
+      "quantifiers": "对任意给定 n，在 i=1 至 n 的闭区间内取乘积。",
+      "scope_and_credit": "冻结 README 第 9 至 10 行和 Target 第 22 至 25 行逐字命中。尺寸乘积来自 (7.19) 右端。 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0、1、2 时 x / 3 为 0，符号为正。x=3、4、5 时商为 1，符号为负。对角边界 n=x≥1 也要求等式。",
+      "clause": "determinant-identity",
+      "conclusion": "常数 2、符号指数和乘积方向与原文第一式相同。把 Gamma 因子逐项换算为有理数后，Lean 的等式就是 (7.19) 在冻结正尺寸域内的精确表述。",
+      "definitions": "左端是上述位移方阵的行列式。右端依次乘以 2、μ₁(x)、Ξ(x)、(−1)^⌊x/3⌋ 和尺寸乘积。自然数商 x / 3 恰等于下取整。",
+      "dependencies": "Matrix.det、自然数除法、有理数幂、局部定义 muOne、xi 和 sizeProduct。",
+      "hypotheses": "x、n 的范围沿用外层量词。所有因子由冻结目标内的局部定义给定，各分母均为正。",
+      "nonvacuity": "n=1 时首列计算给出 x=0 和 x=1 的共同值 2 和 4。精确有理数计算给出 (2,2) 的共同值 80 及 (3,3) 的共同值 −96768。",
+      "quantifiers": "对第 26 行许可的每个 (x,n) 要求一次有理数等式。右端的尺寸乘积独立于 x，Ξ、μ₁ 和符号独立于 n。",
+      "scope_and_credit": "冻结 README 第 7 至 11 行和 Target 第 27 至 28 行逐字命中。本条作者归功定位猜想 13 第一式。其 x=0、1、2 且 n≥3 的先前覆盖来自定理 12 的 (7.6)、(7.9)、(7.13)。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90e6d5208409df166f914cd889c1d92e3ff8cf0f5a485a6358afa225cb228995",
+  "repository": "lean4human/L4H-20261214-162553-148D-ShiftedBinomialDeterminantProductWithStepThree",
+  "reviewer_operation": "site-review-nywKa5_BXkIRtMXh13wXIYPkezlSjfMteKWaMoG9LkI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "题号 L4H-20261214-162553-148D-ShiftedBinomialDeterminantProductWithStepThree 的管理登记和审查坐标均指向修订 1，冻结 Git 提交为 857a285d509e84f669a7b0b29ffeb728e7553202。审查坐标与 HTTP 200 读回件的正文完全相同。冻结 README 第 1 至 55 行的标题、陈述、出处与假设和出版原稿及登记的英文题面逐字一致。两种登记译文的题名、陈述、来源和假设均与原稿相同，登记增加学科字段。冻结 Target、实施目录的 Target，以及出版原稿和管理登记解码后的 Lean 文本逐字节一致，含末尾换行。Target SHA-256 为 fc21e1bdb563c8b86884519f0bad628e4ad7ecdcb5b46481cb462b87103d583c，原论文 PDF SHA-256 为 f1bd33af962b111ecadffa49a910cfe5acb3d95b79b5174c735f8104ef8f4d9b，分别与审查坐标和两份来源登记相符。\n\n原文印刷页和 PDF 页 22 在猜想 13 给出 Ξ(x) 和 μ_m(x)，随后写道 “Then, for all non-negative integers x and for all n ≥ x, we have”。本题定位紧接其后的 (7.19)，第 20 页的 E 定义和第 1 页的式 (1.2) 提供全部矩阵条目。冻结的正尺寸域是对共享量词的公开解释。第 21 页定理 12 的基本求值域为 n≥1，同一猜想第三式 (7.21) 含 1/n。按自然数把共同句读到 n=0 会加入仅有的 (x,n)=(0,0)，而 (7.19) 在这一点左端为 1、右端为 2。采用明确的正尺寸解释后，原文第一式、README 和 Target 逐项一致。另两式是同一编号中各有参数与结论的恒等式。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22\n\n原文第 22 页紧随猜想的备注说明 (7.19) 推广 (7.9)，并指定用 (7.13) 与 (7.6) 得其闭式。令 P(n) 为 (7.19) 中的尺寸乘积。由 (7.6) 把乘积索引 j 改为 i=j+1，得到 E_{3,2,3,−1}(n−1)=P(n)，因为 P(n) 的 i=1 项是 1。对 n≥3，(7.13) 给 E_{0,1,−1,−3}(n)=4P(n)，再由 (7.9) 得 E_{0,0,0,0}(n)=2P(n) 及 E_{0,2,−2,−6}(n)=10P(n)。三者分别与冻结右端的 2、4、10 倍 P(n) 相等，其中 Ξ(2)=5。因而登记的先前成果准确落在 x=0、1、2 且 n≥3。第 21 页将含参数 x 的三族明确列作接下来的猜想，并说明作者给具体 x 做过验证。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22\n\nPDF 首页确认题名、首版日期与三位作者的署名。出版原稿、登记作者和 original-conjecture 引用的提案者一致。Di Francesco 的前驱问题由本文引言归于 Di Francesco。猜想 13 第一式及定理 12 特例归于 Koutschan、Krattenthaler 和 Schlosser。所给实施件提供本题的固定陈述。随附上游档案的已证记录定位同论文第 10 节 (10.12) 的步长四 G 行列式关系，(7.19) 的通用乘积求值在本次固定材料中仍以作者猜想登记。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22 https://arxiv.org/pdf/2401.08481v1#page=33\n\n格式已与指定 Ateş 样例对应的实际接受请求核对。固定提交回执 HTTP 200，请求 ID 81fb9ba3-792e-402e-a7ba-d1118046e49e，披露回执为 accepted，后续读回状态为 submitted。该请求与样例的坐标、proposal 和 audit 相等，去除 agentDisclosure 后按排序键、无缩进的 UTF-8 JSON 所得 SHA-256 为 405dded0adc81f81c1a797872f40687ef5bed97524be42d0b475f2a70ddb5584，与披露回执完全一致。此件沿用其双语纯文字 reading、逐字证据对和审计字段。",
+  "source_digest": "fa77bd842d8b4df70af683dde9bee7821645de54738cfb6f6140383fece0052b",
+  "target_id": "proposition"
+}

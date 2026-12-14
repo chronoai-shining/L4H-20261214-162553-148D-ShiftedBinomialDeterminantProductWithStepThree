@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fc21e1bdb563c8b86884519f0bad628e4ad7ecdcb5b46481cb462b87103d583c",
-      "source": {
-        "revision": "857a285d509e84f669a7b0b29ffeb728e7553202",
-        "path": "README.md",
-        "sha256": "fa77bd842d8b4df70af683dde9bee7821645de54738cfb6f6140383fece0052b",
-        "authors": [
-          "Christoph Koutschan",
-          "Christian Krattenthaler",
-          "Michael J. Schlosser"
-        ],
-        "locator": "Page twenty-two, Section Seven, Conjecture Thirteen, first identity, Equation Seven dot Nineteen.",
-        "prior_credit": "Koutschan, Krattenthaler and Schlosser proposed the parameter family. Their Theorem Twelve yields the special cases where the parameter is zero, one or two and the size is at least three, by combining the three relations and evaluations cited in the remark after Conjecture Thirteen."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that the following identity holds for every nonnegative integer $x$ and every positive integer $n$ with $n\\ge x$.\n\n$$\nE_{0,x,-x,-3x}(n)=2\\mu_1(x)\\Xi(x)(-1)^{\\lfloor x/3\\rfloor}\n\\prod_{i=1}^{n}\n\\frac{2^{i-1}(4i-4)!}{(3i-3)!\\bigl((i+1)/3\\bigr)_{i-1}}.\n$$\n\nFor integer shifts $\\alpha,\\beta,\\gamma,\\delta$, define the determinant over $\\mathbb{Q}$ by\n\n$$\nE_{\\alpha,\\beta,\\gamma,\\delta}(n)\n=\\det_{0\\le i,j<n}\\left(\n3^{i+\\beta}\\binom{i+3j+\\gamma}{3j+\\alpha}\n+\\binom{-i+3j+\\delta}{3j+\\alpha}\n\\right).\n$$\n\nFor integers $a,k$, use the generalized binomial coefficient\n\n$$\n\\binom{a}{k}=\n\\begin{cases}\n\\dfrac{\\prod_{h=0}^{k-1}(a-h)}{k!},&k\\ge0,\\\\\n0,&k<0.\n\\end{cases}\n$$\n\nDefine the two factors by\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3(i-1)!(4i-4)!(4i-3)!}\n{2\\bigl((3i-3)!\\bigr)^2(3i-2)!},\n\\qquad\n\\mu_1(x)=\n\\begin{cases}\n2,&3\\mid(x-1),\\\\\n1,&\\text{otherwise}.\n\\end{cases}\n$$\n\nThe rising factorial is $(b)_k=\\prod_{h=0}^{k-1}(b+h)$ for $b\\in\\mathbb{Q}$ and $k\\ge0$. Empty products equal $1$.",
@@ -37,7 +23,45 @@
           "title": "三步长位移二项式行列式的乘积求值猜想",
           "value": "本猜想要求给出一族列指标按三递增的二项式行列式的精确乘积求值。乘积明确呈现行列式如何依赖参数及其模三余数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "x=0 和 x=1 时 Ξ 的乘积为空。n=x≥1 在题域内。i=1 的尺寸因子为 1。n=0 只有与 x=0 配对才满足未补足的 n≥x，此时空行列式为 1 而右端为 2。",
+        "correspondence": {
+          "conclusion": "行列式等于 2μ₁(x)Ξ(x)(−1)^⌊x/3⌋ 乘以 i=1 至 n 的尺寸乘积。猜想 13 的 (7.20) 和 (7.21) 各自使用不同的位移四元组和不同的乘积，登记坐标精确定位第一式。 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "correspondence": "对 i≥1，有 (4i−2)/3=(i+1)/3+(i−1)。由 Gamma 递推，Γ((i+1)/3)/Γ((4i−2)/3)=1/(((i+1)/3)_{i−1})。其余 Gamma 因子均为正整数处的值。将矩阵项和这些化简代入原式，就得到冻结有理数等式。由 ℚ 到 ℝ 的单射保持有理矩阵行列式、有理数乘法和这里的非零分母，故精确有理化保留等式的真假。 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "definitions": "第 20 页规定 E 的矩阵和步长，第 1 页式 (1.2) 规定广义二项式，第 22 页给出 Ξ 和 μ_m。冻结版代入四元组 (0,x,−x,−3x) 和 m=1，将正整数 Gamma 值写成阶乘，并把剩余 Gamma 商写成有理数升阶乘的倒数。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "hypotheses": "x 为任意非负整数，n 为任意正整数且 n≥x。原文共同量词写作「for all non-negative integers x and for all n ≥ x」。冻结 README 明示正尺寸，并以同一猜想的 (7.21) 含 1/n 和 (7.19) 在零尺寸处的取值说明这一解释。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "reviewer": "site-review-nywKa5_BXkIRtMXh13wXIYPkezlSjfMteKWaMoG9LkI",
+          "scope": "逐字证据来自冻结英文 README 的题目区和冻结 Target。双语登记、引文、归功和 Lean 文件对照固定出版原稿。作者的先前定理和本题范围由固定论文核对。本次实施审查为静态文本和数学等价性核对。",
+          "source_statement": "Christoph Koutschan、Christian Krattenthaler、Michael J. Schlosser 在 arXiv:2401.08481v1（2024 年 1 月 16 日）第 7 节猜想 13 的第一式提出 E_{0,x,−x,−3x}(n) 的统一乘积求值。式 (7.19) 及三式共享的量词位于印刷页和 PDF 页 22。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=22"
+        },
+        "dependencies": "Target 导入 Mathlib。Ring.choose 表达广义二项式，Matrix.det 和 Fin 表达有限有理矩阵行列式，Nat.factorial、Nat 的余数及除法、Finset.Icc 和 Finset.range 表达右端因子。原文与目标之间的数学换算使用 Gamma 递推和正整数阶乘恒等式。",
+        "domains": "x 与 n 在 ℕ 上全称量化，约束为 1≤n 且 x≤n。矩阵的行列指标遍历 Fin n。二项式上下参数及位移在 ℤ 上计算，行列式、系数和所有商取值于 ℚ。两个乘积的索引分别从 2 到 x 和从 1 到 n，均包含端点。",
+        "evidence": {
+          "audit_sha256": "85acd726ce70d66a85b8ca4a6e467290fe0e5e41e5ca9e564ca8ab01fd9ab4b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90e6d5208409df166f914cd889c1d92e3ff8cf0f5a485a6358afa225cb228995"
+        },
+        "nonvacuity": "当 n=1 时，允许的 x 为 0、1。唯一矩阵项为 3^x+1，右端分别为 2 和 4。精确有理数计算还给出 (x,n)=(2,2) 时两端为 80，(3,3) 时两端为 −96768。",
+        "preparer": "site-publication-857a285d509e84f669a7b0b29ffeb728e7553202",
+        "reviewer": "site-review-nywKa5_BXkIRtMXh13wXIYPkezlSjfMteKWaMoG9LkI",
+        "source_sha256": "fa77bd842d8b4df70af683dde9bee7821645de54738cfb6f6140383fece0052b",
+        "target_digest": "fc21e1bdb563c8b86884519f0bad628e4ad7ecdcb5b46481cb462b87103d583c"
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "Page twenty-two, Section Seven, Conjecture Thirteen, first identity, Equation Seven dot Nineteen.",
+        "path": "README.md",
+        "prior_credit": "Koutschan, Krattenthaler and Schlosser proposed the parameter family. Their Theorem Twelve yields the special cases where the parameter is zero, one or two and the size is at least three, by combining the three relations and evaluations cited in the remark after Conjecture Thirteen.",
+        "revision": "857a285d509e84f669a7b0b29ffeb728e7553202",
+        "sha256": "fa77bd842d8b4df70af683dde9bee7821645de54738cfb6f6140383fece0052b"
+      },
+      "state": "ready",
+      "target_digest": "fc21e1bdb563c8b86884519f0bad628e4ad7ecdcb5b46481cb462b87103d583c"
     }
   }
 }
