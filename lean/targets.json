@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-162553-148D-ShiftedBinomialDeterminantProductWithStepThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fc21e1bdb563c8b86884519f0bad628e4ad7ecdcb5b46481cb462b87103d583c",
+      "source": {
+        "revision": "857a285d509e84f669a7b0b29ffeb728e7553202",
+        "path": "README.md",
+        "sha256": "fa77bd842d8b4df70af683dde9bee7821645de54738cfb6f6140383fece0052b",
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "Page twenty-two, Section Seven, Conjecture Thirteen, first identity, Equation Seven dot Nineteen.",
+        "prior_credit": "Koutschan, Krattenthaler and Schlosser proposed the parameter family. Their Theorem Twelve yields the special cases where the parameter is zero, one or two and the size is at least three, by combining the three relations and evaluations cited in the remark after Conjecture Thirteen."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that the following identity holds for every nonnegative integer $x$ and every positive integer $n$ with $n\\ge x$.\n\n$$\nE_{0,x,-x,-3x}(n)=2\\mu_1(x)\\Xi(x)(-1)^{\\lfloor x/3\\rfloor}\n\\prod_{i=1}^{n}\n\\frac{2^{i-1}(4i-4)!}{(3i-3)!\\bigl((i+1)/3\\bigr)_{i-1}}.\n$$\n\nFor integer shifts $\\alpha,\\beta,\\gamma,\\delta$, define the determinant over $\\mathbb{Q}$ by\n\n$$\nE_{\\alpha,\\beta,\\gamma,\\delta}(n)\n=\\det_{0\\le i,j<n}\\left(\n3^{i+\\beta}\\binom{i+3j+\\gamma}{3j+\\alpha}\n+\\binom{-i+3j+\\delta}{3j+\\alpha}\n\\right).\n$$\n\nFor integers $a,k$, use the generalized binomial coefficient\n\n$$\n\\binom{a}{k}=\n\\begin{cases}\n\\dfrac{\\prod_{h=0}^{k-1}(a-h)}{k!},&k\\ge0,\\\\\n0,&k<0.\n\\end{cases}\n$$\n\nDefine the two factors by\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3(i-1)!(4i-4)!(4i-3)!}\n{2\\bigl((3i-3)!\\bigr)^2(3i-2)!},\n\\qquad\n\\mu_1(x)=\n\\begin{cases}\n2,&3\\mid(x-1),\\\\\n1,&\\text{otherwise}.\n\\end{cases}\n$$\n\nThe rising factorial is $(b)_k=\\prod_{h=0}^{k-1}(b+h)$ for $b\\in\\mathbb{Q}$ and $k\\ge0$. Empty products equal $1$.",
+          "title": "A product formula for a shifted binomial determinant with step three",
+          "value": "This conjecture asks for an exact product evaluation throughout a family of binomial determinants whose columns advance in steps of three. The product makes the dependence on the parameter and its residue modulo three explicit."
+        },
+        "zh": {
+          "statement": "证明或否证下列恒等式对每个非负整数 $x$ 及每个满足 $n\\ge x$ 的正整数 $n$ 都成立。\n\n$$\nE_{0,x,-x,-3x}(n)=2\\mu_1(x)\\Xi(x)(-1)^{\\lfloor x/3\\rfloor}\n\\prod_{i=1}^{n}\n\\frac{2^{i-1}(4i-4)!}{(3i-3)!\\bigl((i+1)/3\\bigr)_{i-1}}.\n$$\n\n对整数位移 $\\alpha,\\beta,\\gamma,\\delta$，在 $\\mathbb{Q}$ 上定义行列式\n\n$$\nE_{\\alpha,\\beta,\\gamma,\\delta}(n)\n=\\det_{0\\le i,j<n}\\left(\n3^{i+\\beta}\\binom{i+3j+\\gamma}{3j+\\alpha}\n+\\binom{-i+3j+\\delta}{3j+\\alpha}\n\\right).\n$$\n\n对整数 $a,k$，采用广义二项式系数\n\n$$\n\\binom{a}{k}=\n\\begin{cases}\n\\dfrac{\\prod_{h=0}^{k-1}(a-h)}{k!},&k\\ge0,\\\\\n0,&k<0.\n\\end{cases}\n$$\n\n定义两个因子如下。\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3(i-1)!(4i-4)!(4i-3)!}\n{2\\bigl((3i-3)!\\bigr)^2(3i-2)!},\n\\qquad\n\\mu_1(x)=\n\\begin{cases}\n2,&3\\mid(x-1),\\\\\n1,&\\text{其他情形}.\n\\end{cases}\n$$\n\n对 $b\\in\\mathbb{Q}$ 和 $k\\ge0$，升阶乘定义为 $(b)_k=\\prod_{h=0}^{k-1}(b+h)$。空乘积取 $1$。",
+          "title": "三步长位移二项式行列式的乘积求值猜想",
+          "value": "本猜想要求给出一族列指标按三递增的二项式行列式的精确乘积求值。乘积明确呈现行列式如何依赖参数及其模三余数。"
+        }
+      }
+    }
+  }
 }
